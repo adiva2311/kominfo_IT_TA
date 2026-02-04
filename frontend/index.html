@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+	<head>
+		<title>Todo App</title>
+	</head>
+	<body>
+		<h2>Todo List</h2>
+
+		<input type="text" id="title" placeholder="Judul todo" />
+		<button onclick="createTodo()">Tambah</button>
+
+		<ul id="todo-list"></ul>
+
+		<button onclick="logout()">Logout</button>
+
+		<script src="js/config.js"></script>
+		<script src="js/api.js"></script>
+		<script src="js/auth.js"></script>
+		<script src="js/app.js"></script>
+
+		<script>
+			authGuard();
+		</script>
+	</body>
+</html>
