@@ -14,19 +14,19 @@ function logout() {
 }
 
 async function login(email, password) {
-	const res = await apiFetch("/login", {
+	const res = await apiFetch("/api/login", {
 		method: "POST",
 		body: JSON.stringify({ email, password }),
 	});
 
-	localStorage.setItem("token", res.token);
+	localStorage.setItem("token", res.data.token);
 	window.location.href = "index.html";
 }
 
-async function register(email, password) {
-	await apiFetch("/register", {
+async function register(username, email, password) {
+	await apiFetch("/api/register", {
 		method: "POST",
-		body: JSON.stringify({ email, password }),
+		body: JSON.stringify({ username, email, password }),
 	});
 
 	alert("Register berhasil, silakan login");

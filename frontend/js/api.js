@@ -11,14 +11,28 @@ async function apiFetch(path, options = {}) {
 		...options.headers,
 	};
 
-	const response = await fetch(BASE_URL + path, options);
+	let response;
+	try {
+		response = await fetch(BASE_URL + path, options);
+	} catch (err) {
+		console.error("Network error while calling API:", err);
+		alert("Gagal terhubung ke server. Pastikan backend berjalan di " + BASE_URL);
+		throw err;
+	}
 
 	if (response.status === 401) {
 		logout();
 		throw new Error("Unauthorized");
 	}
 
-	const data = await response.json();
+	let data;
+	try {
+		data = await response.json();
+	} catch (err) {
+		console.error("Failed to parse JSON response:", err);
+		alert("Response server tidak valid");
+		throw err;
+	}
 
 	if (!response.ok) {
 		alert(data.message || "Terjadi error");

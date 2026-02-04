@@ -1,17 +1,48 @@
 <!doctype html>
 <html>
 	<head>
-		<title>Todo App</title>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Data Management</title>
+		<link rel="stylesheet" href="css/style.css" />
 	</head>
 	<body>
-		<h2>Todo List</h2>
+		<div class="container">
+			<div class="header">
+				<h1>Data Management</h1>
+				<button onclick="logout()" class="logout-btn">Logout</button>
+			</div>
 
-		<input type="text" id="title" placeholder="Judul todo" />
-		<button onclick="createTodo()">Tambah</button>
+			<div class="add-data-section">
+				<div class="form-group">
+					<input type="text" id="name" placeholder="Nama" />
+				</div>
+				<div class="form-group">
+					<input type="text" id="address" placeholder="Alamat" />
+				</div>
+				<div class="form-group">
+					<input type="text" id="ktp" placeholder="No. KTP" />
+				</div>
+				<div class="form-group">
+					<input type="text" id="phone" placeholder="No. Telepon" />
+				</div>
+				<button onclick="createData()" class="btn-primary">Tambah Data</button>
+			</div>
 
-		<ul id="todo-list"></ul>
-
-		<button onclick="logout()">Logout</button>
+			<table class="data-table">
+				<thead>
+					<tr>
+						<th>No.</th>
+						<th>Nama</th>
+						<th>Alamat</th>
+						<th>KTP</th>
+						<th>Telepon</th>
+						<th>Aksi</th>
+					</tr>
+				</thead>
+				<tbody id="data-list"></tbody>
+			</table>
+		</div>
 
 		<script src="js/config.js"></script>
 		<script src="js/api.js"></script>
