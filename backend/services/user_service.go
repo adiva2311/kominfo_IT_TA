@@ -23,8 +23,11 @@ type UserServiceImpl struct {
 
 // Login implements [UserService].
 func (u *UserServiceImpl) Login(loginReq *dto.LoginRequest) (*dto.LoginResponse, error) {
+	// Normalize email
+	email := strings.TrimSpace(strings.ToLower(loginReq.Email))
+
 	// Check if email exists
-	user, err := u.UserRepo.CheckEmailValid(loginReq.Email)
+	user, err := u.UserRepo.CheckEmailValid(email)
 	if err != nil {
 		return &dto.LoginResponse{}, errors.New("invalid email")
 	}
